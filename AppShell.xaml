@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="MauiCalculator.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:local="clr-namespace:MauiCalculator"
+    Title="MauiCalculator"
+    BackgroundColor="#FFE4E9"
+    TitleColor="#880E4F"
+    ForegroundColor="#880E4F">
+
+    <!-- 
+    SHELL UYGULAMA ÇERÇEVESİ - Modern Mobil Navigasyon Yapısı
+    Shell, .NET MAUI'de uygulama navigasyonu için temel çerçevedir
+    -->
+
+    <!-- SHELL CONTENT - Ana Navigasyon İçeriği -->
+    <ShellContent
+        Title="Home"
+        ContentTemplate="{DataTemplate local:MainPage}"
+        Route="MainPage" />
+
+</Shell>

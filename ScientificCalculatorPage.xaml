@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage x:Class="MauiCalculator.ScientificCalculatorPage"
+             xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             Title="Bilimsel Hesap Makinesi">
+    <!-- 
+    Bilimsel hesap makinesi arayüzü
+    -->
+
+    <ScrollView>
+        <!-- Kaydırılabilir içerik -->
+
+        <Grid RowDefinitions="Auto,Auto,*,Auto"
+              ColumnDefinitions="*"
+              Padding="10"
+              RowSpacing="10">
+           
+
+            <!--  Mod ve Seçenekler -->
+            <Grid RowDefinitions="*"
+                  ColumnDefinitions="*,*,*"
+                  Grid.Row="0"
+                  ColumnSpacing="5">
+                <!-- DEG/RAD Butonu  -->
+                <Button x:Name="DegButton" Text="DEG" Grid.Column="0" Style="{StaticResource FunctionButtonStyle}"/>
+                <!-- F-E Butonu  -->
+                <Button x:Name="F_EButton" Text="F-E" Grid.Column="1" Style="{StaticResource FunctionButtonStyle}"/>
+                <!-- Fonksiyon Seçici  -->
+                <Picker x:Name="FunctionPicker" Grid.Column="2">
+                    <Picker.Items>
+                        <x:String>Function</x:String>
+                        
+                        <x:String>Trigonometry</x:String>
+                      
+                    </Picker.Items>
+                </Picker>
+            </Grid>
+
+            <!-- Bellek butonları -->
+            <Grid RowDefinitions="*"
+                  ColumnDefinitions="*,*,*,*,*,*"
+                  Grid.Row="1"
+                  ColumnSpacing="5"
+                  RowSpacing="5">
+                <!-- MC: Memory Clear  Belleği temizle -->
+                <Button x:Name="SciMCButton" Text="MC" Grid.Column="0" Style="{StaticResource MemoryButtonStyle}"/>
+                <!-- MR: Memory Recall  Bellekten çağır -->
+                <Button x:Name="SciMRButton" Text="MR" Grid.Column="1" Style="{StaticResource MemoryButtonStyle}"/>
+                <!-- M+: Memory Add Belleğe ekle -->
+                <Button x:Name="SciMPlusButton" Text="M+" Grid.Column="2" Style="{StaticResource MemoryButtonStyle}"/>
+                <!-- M-: Memory Subtract  Bellekten çıkar -->
+                <Button x:Name="SciMMinusButton" Text="M-" Grid.Column="3" Style="{StaticResource MemoryButtonStyle}"/>
+                <!-- MS: Memory Store  Belleğe kaydet -->
+                <Button x:Name="SciMSButton" Text="MS" Grid.Column="4" Style="{StaticResource MemoryButtonStyle}"/>
+                <!-- M↓: Memory Show  Belleği göster -->
+                <Button x:Name="SciMVButton" Text="M↓" Grid.Column="5" Style="{StaticResource MemoryButtonStyle}"/>
+            </Grid>
+
+            <!-- işlemlerin ve sonuçların gösterildiği ekran -->
+            <Border Style="{StaticResource DisplayBorderStyle}" Grid.Row="2">
+                <VerticalStackLayout Padding="10">
+                    <!-- Bellek durumu -->
+                    <Label x:Name="SciMemoryLabel" Style="{StaticResource MemoryLabelStyle}"/>
+                    <!-- İşlem geçmişi ve hata mesajları -->
+                    <Label x:Name="SciOperationLabel" Style="{StaticResource OperationLabelStyle}"/>
+                    <!-- hesaplamanın sonucu -->
+                    <Entry x:Name="SciDisplayEntry" Style="{StaticResource DisplayEntryStyle}"/>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Bilimsel fonk butonları-->
+            <Grid RowDefinitions="*,*,*,*,*,*,*"
+                  ColumnDefinitions="*,*,*,*,*"
+                  Grid.Row="3"
+                  ColumnSpacing="5"
+                  RowSpacing="5">
+
+                <!-- 1. satır  Fonksiyonlar ve temizleme -->
+                <Button x:Name="SecondFunctionButton" Text="2nd" Grid.Row="0" Grid.Column="0" Style="{StaticResource FunctionButtonStyle}"/>
+                <!-- 2nd ikincil işlevler -->
+                <Button x:Name="PiButton" Text="π" Grid.Row="0" Grid.Column="1" Style="{StaticResource FunctionButtonStyle}"/>
+                <!--Pi sayısı -->
+                <Button x:Name="EButton" Text="e" Grid.Row="0" Grid.Column="2" Style="{StaticResource FunctionButtonStyle}"/>
+                <!-- Euler sabiti-->
+                <Button x:Name="SciCButton" Text="C" Grid.Row="0" Grid.Column="3" Style="{StaticResource FunctionButtonStyle}"/>
+                <!-- Temizle, ekranı sıfırla -->
+                <Button x:Name="SciBackspaceButton" Text="⌫" Grid.Row="0" Grid.Column="4" Style="{StaticResource FunctionButtonStyle}"/>
+                <!-- Sil, son karakteri sil -->
+
+                <!-- 2. satır  temel fonksiyonlar -->
+                <Button x:Name="SciSquareButton" Text="x²" Grid.Row="1" Grid.Column="0" Style="{StaticResource FunctionButtonStyle}"/>
+                <!-- Kare / Karekök -->
+                <Button x:Name="InverseFractionButton" Text="1/x" Grid.Row="1" Grid.Column="1" Style="{StaticResource FunctionButtonStyle}"/>
+                <!-- Sayının çarpma işlemine göre tersi -->
+                <Button x:Name="AbsButton" Text="|x|" Grid.Row="1" Grid.Column="2" Style="{StaticResource FunctionButtonStyle}"/>
+                <!-- Mutlak değer-->
+                <Button x:Name="ExpButton" Text="exp" Grid.Row="1" Grid.Column="3" Style="{StaticResource FunctionButtonStyle}"/>
+                <!-- Üstel fonksiyon e^x -->
+                <Button x:Name="ModButton" Text="mod" Grid.Row="1" Grid.Column="4" Style="{StaticResource FunctionButtonStyle}"/>
+                <!-- Bölümden kalan -->
+
+                <!-- 3.satır Üs alma  ve parantez işlemleri -->
+                <Button x:Name="PowerButton" Text="x^y" Grid.Row="2" Grid.Column="0" Style="{StaticResource FunctionButtonStyle}"/>
+                <!-- Üs Alma- -->
+                <Button x:Name="OpenParenButton" Text="(" Grid.Row="2" Grid.Column="1" Style="{StaticResource FunctionButtonStyle}"/>
+                <!-- Aç Parantez ,işlem önceliği -->
+                <Button x:Name="CloseParenButton" Text=")" Grid.Row="2" Grid.Column="2" Style="{StaticResource FunctionButtonStyle}"/>
+                <!-- Kapa Parantez -->
+                <Button x:Name="FactorialButton" Text="n!" Grid.Row="2" Grid.Column="3" Style="{StaticResource FunctionButtonStyle}"/>
+                <!-- faktoriyel -->
+                <Button x:Name="SciDivideButton" Text="÷" Grid.Row="2" Grid.Column="4" Style="{StaticResource OperationButtonStyle}"/>
+                <!-- Bölme işlemi -->
+
+                <!-- 4. satır  10 Tabanlı fonksiyonlar ve sayılar -->
+                <Button x:Name="Power10Button" Text="10ˣ" Grid.Row="3" Grid.Column="0" Style="{StaticResource FunctionButtonStyle}"/>
+                <!-- 10^x -->
+                <Button x:Name="SciSevenButton" Text="7" Grid.Row="3" Grid.Column="1" Style="{StaticResource NumberButtonStyle}"/>
+                <Button x:Name="SciEightButton" Text="8" Grid.Row="3" Grid.Column="2" Style="{StaticResource NumberButtonStyle}"/>
+                <Button x:Name="SciNineButton" Text="9" Grid.Row="3" Grid.Column="3" Style="{StaticResource NumberButtonStyle}"/>
+                <Button x:Name="SciMultiplyButton" Text="×" Grid.Row="3" Grid.Column="4" Style="{StaticResource OperationButtonStyle}"/>
+                <!-- Çarpma işlemi -->
+
+                <!-- 5. satır Logaritma fonksiyonları -->
+                <Button x:Name="LogButton" Text="log" Grid.Row="4" Grid.Column="0" Style="{StaticResource FunctionButtonStyle}"/>
+                <!-- Logaritma  10 tabanında -->
+                <Button x:Name="SciFourButton" Text="4" Grid.Row="4" Grid.Column="1" Style="{StaticResource NumberButtonStyle}"/>
+                <Button x:Name="SciFiveButton" Text="5" Grid.Row="4" Grid.Column="2" Style="{StaticResource NumberButtonStyle}"/>
+                <Button x:Name="SciSixButton" Text="6" Grid.Row="4" Grid.Column="3" Style="{StaticResource NumberButtonStyle}"/>
+                <Button x:Name="SciSubtractButton" Text="-" Grid.Row="4" Grid.Column="4" Style="{StaticResource OperationButtonStyle}"/>
+                <!-- Çıkarma işlemi -->
+
+                <!-- 6. satır Logaritma -->
+                <Button x:Name="LnButton" Text="ln" Grid.Row="5" Grid.Column="0" Style="{StaticResource FunctionButtonStyle}"/>
+                <!-- e tabanında logaritma-->
+                <Button x:Name="SciOneButton" Text="1" Grid.Row="5" Grid.Column="1" Style="{StaticResource NumberButtonStyle}"/>
+                <Button x:Name="SciTwoButton" Text="2" Grid.Row="5" Grid.Column="2" Style="{StaticResource NumberButtonStyle}"/>
+                <Button x:Name="SciThreeButton" Text="3" Grid.Row="5" Grid.Column="3" Style="{StaticResource NumberButtonStyle}"/>
+                <Button x:Name="SciAddButton" Text="+" Grid.Row="5" Grid.Column="4" Style="{StaticResource OperationButtonStyle}"/>
+                <!-- Toplama işlemi -->
+
+                <!-- 7. satır  Trigonometri ve İşlemler -->
+                <Button x:Name="TrigButton" Text="Trig" Grid.Row="6" Grid.Column="0" Style="{StaticResource FunctionButtonStyle}"/>
+                <!-- Trigonometrik fonksiyonlar menüsü -->
+                <Button x:Name="SciPlusMinusButton" Text="±" Grid.Row="6" Grid.Column="1" Style="{StaticResource FunctionButtonStyle}"/>
+                <!-- İşaret değiştirme-->
+                <Button x:Name="SciZeroButton" Text="0" Grid.Row="6" Grid.Column="2" Style="{StaticResource NumberButtonStyle}"/>
+                <Button x:Name="SciDecimalButton" Text="," Grid.Row="6" Grid.Column="3" Style="{StaticResource NumberButtonStyle}"/>
+                <!-- Ondalık ayırıcı , -->
+                <Button x:Name="SciEqualsButton" Text="=" Grid.Row="6" Grid.Column="4" Style="{StaticResource EqualsButtonStyle}"/>
+                <!-- Hesaplama - Sonuç -->
+            </Grid>
+        </Grid>
+    </ScrollView>
+</ContentPage>

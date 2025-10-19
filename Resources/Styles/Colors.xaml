@@ -1,0 +1,96 @@
+﻿<?xml version="1.0" encoding="UTF-8" ?>
+<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+
+ 
+
+   
+    <Color x:Key="PrimaryColor">#FFB6C1</Color>
+    <!-- Ana tema rengi  -->
+
+    <Color x:Key="PrimaryLightColor">#FFE4E9</Color>
+    <!-- Açık arkaplan tonu  -->
+
+    <Color x:Key="PrimaryDarkColor">#F48FB1</Color>
+    <!--  Derinlik ve kontrast  -->
+
+    <Color x:Key="SecondaryColor">#F8BBD0</Color>
+    
+    <Color x:Key="AccentColor">#EC407A</Color>
+ 
+
+    <!-- 
+   Arka plan renkleri
+    -->
+    <Color x:Key="BackgroundColor">#FFF5F7</Color>
+   
+
+    <Color x:Key="SurfaceColor">#FFFFFF</Color>
+   
+    <!-- 
+    metin renkleri
+    -->
+    <Color x:Key="TextPrimaryColor">#880E4F</Color>
+
+
+    <Color x:Key="TextSecondaryColor">#AD1457</Color>
+   
+
+    <!-- 
+    kenar renkleri
+    -->
+    <Color x:Key="BorderColor">#F8BBD0</Color>
+    <!-- Çerçeve rengi - Bileşenleri ayırmak için ince sınırlar -->
+
+    <!-- 
+
+    Hata, uyarı ve başarı durumları için renkler
+    -->
+    <Color x:Key="SuccessColor">#81C784</Color>
+    <!-- Başarı durumu  -->
+
+    <Color x:Key="WarningColor">#FFD54F</Color>
+    <!-- Uyarı durumu  -->
+
+    <Color x:Key="ErrorColor">#E57373</Color>
+    <!-- Hata durumu  -->
+
+    <!-- 
+    buton renkleri
+    -->
+
+    <!--rakam butonlarının renkleri -->
+    <Color x:Key="NumberButtonColor">#FFFFFF</Color>
+   
+
+    <Color x:Key="NumberButtonTextColor">#880E4F</Color>
+    <!-- Sayı buton metin -->
+
+    <!--  - +, -, ×, ÷ -->
+    <Color x:Key="OperationButtonColor">#F8BBD0</Color>
+   
+
+    <Color x:Key="OperationButtonTextColor">#880E4F</Color>
+   
+
+    <!-- %, CE, C, √, x² vb. -->
+    <Color x:Key="FunctionButtonColor">#FFB6C1</Color>
+    
+
+    <Color x:Key="FunctionButtonTextColor">#880E4F</Color>
+   
+
+    <Color x:Key="EqualsButtonColor">#EC407A</Color>
+    <!-- Eşittir -->
+
+    <Color x:Key="EqualsButtonTextColor">#FFFFFF</Color>
+   
+
+    <!--bellek - MC, MR, M+, M- -->
+    <Color x:Key="MemoryButtonColor">#E1BEE7</Color>
+    
+    <Color x:Key="MemoryButtonTextColor">#880E4F</Color>
+ 
+
+</ResourceDictionary>

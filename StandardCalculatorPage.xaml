@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage x:Class="MauiCalculator.StandardCalculatorPage"
+             xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             Title="Standart Hesap Makinesi">
+    <!-- 
+    STANDART HESAP MAKİNESİ ARAYÜZÜ
+    -->
+
+    <ScrollView>
+        <!-- Kaydırılabilir içerik -->
+
+        <Grid RowDefinitions="Auto,*,Auto"
+              ColumnDefinitions="*"
+              Padding="10"
+              RowSpacing="10">
+            <!--  Ekran, Bellek Butonları, Hesap Butonları -->
+
+            <!-- Hesaplamanın sonuçları ve durum bilgisi -->
+            <Border Style="{StaticResource DisplayBorderStyle}" Grid.Row="0">
+          
+                <VerticalStackLayout Padding="10">
+                    <!-- Bellek durumu göstergesi -->
+                    <Label x:Name="MemoryLabel" Style="{StaticResource MemoryLabelStyle}"/>
+                    <!-- İşlem geçmişi ve hata mesajları -->
+                    <Label x:Name="OperationLabel" Style="{StaticResource OperationLabelStyle}"/>
+                    <!-- Hesaplama sonuçları ve girişler -->
+                    <Entry x:Name="DisplayEntry" Style="{StaticResource DisplayEntryStyle}"/>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Bellek butonları-->
+            <Grid RowDefinitions="*"
+                  ColumnDefinitions="*,*,*,*,*,*"
+                  Grid.Row="1"
+                  ColumnSpacing="5"
+                  RowSpacing="5">
+                <!-- MC: Memory Clear Belleği Tamamen Temizle -->
+                <Button x:Name="MCButton" Text="MC" Grid.Column="0" Style="{StaticResource MemoryButtonStyle}"/>
+                <!-- MR: Memory Recall Bellekteki Değeri Ekrana Getir -->
+                <Button x:Name="MRButton" Text="MR" Grid.Column="1" Style="{StaticResource MemoryButtonStyle}"/>
+                <!-- M+: Memory Add  Mevcut Değeri Belleğe Ekle -->
+                <Button x:Name="MPlusButton" Text="M+" Grid.Column="2" Style="{StaticResource MemoryButtonStyle}"/>
+                <!-- M-: Memory Subtract  Mevcut Değeri Bellekten Çıkar -->
+                <Button x:Name="MMinusButton" Text="M-" Grid.Column="3" Style="{StaticResource MemoryButtonStyle}"/>
+                <!-- MS: Memory Store  Mevcut Değeri Belleğe Kaydet -->
+                <Button x:Name="MSButton" Text="MS" Grid.Column="4" Style="{StaticResource MemoryButtonStyle}"/>
+                <!-- M↓: Memory Show  Bellek Değerini Göster -->
+                <Button x:Name="MVButton" Text="M↓" Grid.Column="5" Style="{StaticResource MemoryButtonStyle}"/>
+            </Grid>
+
+            <!-- HESAP MAKİNESİ BUTONLARI -->
+            <Grid RowDefinitions="*,*,*,*,*,*"
+                  ColumnDefinitions="*,*,*,*"
+                  Grid.Row="2"
+                  ColumnSpacing="5"
+                  RowSpacing="5">
+
+                <!-- 1.satirTemizleme ve Özel İşlemler -->
+                <Button x:Name="PercentButton" Text="%" Grid.Row="0" Grid.Column="0" Style="{StaticResource FunctionButtonStyle}"/>
+                <!-- Yüzde  -->
+                <Button x:Name="CEButton" Text="CE" Grid.Row="0" Grid.Column="1" Style="{StaticResource FunctionButtonStyle}"/>
+                <!-- Clear Entry Son girişi temizle -->
+                <Button x:Name="CButton" Text="C" Grid.Row="0" Grid.Column="2" Style="{StaticResource FunctionButtonStyle}"/>
+                <!-- Clear All  Tüm hesaplamayı temizle -->
+                <Button x:Name="BackspaceButton" Text="⌫" Grid.Row="0" Grid.Column="3" Style="{StaticResource FunctionButtonStyle}"/>
+                <!--  Son karakteri silme -->
+
+                <!-- 2. satır matematiksel fonksiyonlar -->
+                <Button x:Name="InverseButton" Text="¹⁄ₓ" Grid.Row="1" Grid.Column="0" Style="{StaticResource FunctionButtonStyle}"/>
+                <!-- Ters Alma  Sayının çarpmaya göre tersi (1/x) -->
+                <Button x:Name="SquareButton" Text="x²" Grid.Row="1" Grid.Column="1" Style="{StaticResource FunctionButtonStyle}"/>
+                <!-- Kare Alma  Sayının karesini hesaplama -->
+                <Button x:Name="SqrtButton" Text="√" Grid.Row="1" Grid.Column="2" Style="{StaticResource FunctionButtonStyle}"/>
+                <!-- Karekök  Sayının karekökünü alma -->
+                <Button x:Name="DivideButton" Text="÷" Grid.Row="1" Grid.Column="3" Style="{StaticResource OperationButtonStyle}"/>
+                <!-- Bölme İşlemi - Aritmetik operatör -->
+
+                <!-- 3. satır Sayılar ve çarpma İşlemi -->
+                <Button x:Name="SevenButton" Text="7" Grid.Row="2" Grid.Column="0" Style="{StaticResource NumberButtonStyle}"/>
+                <!-- Sayı 7 sayı butonu -->
+                <Button x:Name="EightButton" Text="8" Grid.Row="2" Grid.Column="1" Style="{StaticResource NumberButtonStyle}"/>
+                <!-- Sayı 8 -->
+                <Button x:Name="NineButton" Text="9" Grid.Row="2" Grid.Column="2" Style="{StaticResource NumberButtonStyle}"/>
+                <!-- Sayı 9 -->
+                <Button x:Name="MultiplyButton" Text="×" Grid.Row="2" Grid.Column="3" Style="{StaticResource OperationButtonStyle}"/>
+                <!-- Çarpma İşlemi - Açık pembe arkaplanlı operatör -->
+
+                <!-- 4. satir Sayılar ve çıkarma işlemi -->
+                <Button x:Name="FourButton" Text="4" Grid.Row="3" Grid.Column="0" Style="{StaticResource NumberButtonStyle}"/>
+                <!-- Sayı 4 -->
+                <Button x:Name="FiveButton" Text="5" Grid.Row="3" Grid.Column="1" Style="{StaticResource NumberButtonStyle}"/>
+                <!-- Sayı 5 -->
+                <Button x:Name="SixButton" Text="6" Grid.Row="3" Grid.Column="2" Style="{StaticResource NumberButtonStyle}"/>
+                <!-- Sayı 6 -->
+                <Button x:Name="SubtractButton" Text="-" Grid.Row="3" Grid.Column="3" Style="{StaticResource OperationButtonStyle}"/>
+                <!-- Çıkarma İşlemi -->
+
+                <!-- 5. satır Sayılar ve toplama İşlemi -->
+                <Button x:Name="OneButton" Text="1" Grid.Row="4" Grid.Column="0" Style="{StaticResource NumberButtonStyle}"/>
+                <!-- Sayı 1 -->
+                <Button x:Name="TwoButton" Text="2" Grid.Row="4" Grid.Column="1" Style="{StaticResource NumberButtonStyle}"/>
+                <!-- Sayı 2 -->
+                <Button x:Name="ThreeButton" Text="3" Grid.Row="4" Grid.Column="2" Style="{StaticResource NumberButtonStyle}"/>
+                <!-- Sayı 3 -->
+                <Button x:Name="AddButton" Text="+" Grid.Row="4" Grid.Column="3" Style="{StaticResource OperationButtonStyle}"/>
+                <!-- Toplama İşlemi -->
+
+                <!-- 6. satır Özel İşlemler ve Eşittir -->
+                <Button x:Name="PlusMinusButton" Text="±" Grid.Row="5" Grid.Column="0" Style="{StaticResource FunctionButtonStyle}"/>
+                <!-- İşaret Değiştir - Pozitif/Negatif dönüşümü -->
+                <Button x:Name="ZeroButton" Text="0" Grid.Row="5" Grid.Column="1" Style="{StaticResource NumberButtonStyle}"/>
+                <!-- Sayı 0 - En büyük sayı butonu -->
+                <Button x:Name="DecimalButton" Text="," Grid.Row="5" Grid.Column="2" Style="{StaticResource NumberButtonStyle}"/>
+                <!-- Ondalık Ayırıcı - Küsüratlı sayılar için -->
+                <Button x:Name="EqualsButton" Text="=" Grid.Row="5" Grid.Column="3" Style="{StaticResource EqualsButtonStyle}"/>
+                <!-- Eşittir - Hesaplamayı tamamlama, vurgulu buton -->
+            </Grid>
+        </Grid>
+    </ScrollView>
+</ContentPage>
